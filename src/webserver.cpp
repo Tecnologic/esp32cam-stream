@@ -449,7 +449,7 @@ void WebServer::begin() {
 }
 
 void WebServer::handleIndex(AsyncWebServerRequest* req) {
-    req->send_P(200, "text/html", kIndexHtml);
+    req->send(200, "text/html", kIndexHtml);
 }
 
 void WebServer::handleStatus(AsyncWebServerRequest* req) {

@@ -1,4 +1,5 @@
 #include "camera.hpp"
+#include <Arduino.h>
 #include <esp_log.h>
 
 static const char* TAG = "Camera";
@@ -21,8 +22,8 @@ bool Camera::begin() {
     cfg.pin_pclk     = 22;
     cfg.pin_vsync    = 25;
     cfg.pin_href     = 23;
-    cfg.pin_sscb_sda = 26;
-    cfg.pin_sscb_scl = 27;
+    cfg.pin_sccb_sda = 26;
+    cfg.pin_sccb_scl = 27;
     cfg.pin_pwdn     = 32;
     cfg.pin_reset    = -1;
 
