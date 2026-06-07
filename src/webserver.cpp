@@ -4,7 +4,7 @@
 #include <ArduinoOTA.h>
 #include <esp_log.h>
 
-static const char* TAG = "WebServer";
+static const char* TAG = "CamServer";
 
 // ---------------------------------------------------------------------------
 // Embedded UI  (served from RAM — no LittleFS dependency)
@@ -410,10 +410,10 @@ static const char kIndexHtml[] PROGMEM = R"rawhtml(
 
 // ---------------------------------------------------------------------------
 
-WebServer::WebServer(Camera& cam, Settings& settings, WiFiConn& network)
+CamServer::CamServer(Camera& cam, Settings& settings, WiFiConn& network)
     : cam_(cam), settings_(settings), network_(network) {}
 
-void WebServer::begin() {
+void CamServer::begin() {
     // OTA
     ArduinoOTA.setPassword(Config::kOtaPassword);
     ArduinoOTA.setHostname(Config::kHostname);
@@ -448,11 +448,11 @@ void WebServer::begin() {
     ESP_LOGI(TAG, "HTTP on :80, stream on :81");
 }
 
-void WebServer::handleIndex(AsyncWebServerRequest* req) {
+void CamServer::handleIndex(AsyncWebServerRequest* req) {
     req->send(200, "text/html", kIndexHtml);
 }
 
-void WebServer::handleStatus(AsyncWebServerRequest* req) {
+void CamServer::handleStatus(AsyncWebServerRequest* req) {
     JsonDocument doc;
     doc["mode"]      = (network_.currentMode() == WiFiConn::Mode::STA) ? "STA" : "AP";
     doc["ip"]        = network_.localIP();
@@ -464,7 +464,7 @@ void WebServer::handleStatus(AsyncWebServerRequest* req) {
     req->send(200, "application/json", out);
 }
 
-void WebServer::handleSaveSettings(AsyncWebServerRequest* req,
+void CamServer::handleSaveSettings(AsyncWebServerRequest* req,
                                    uint8_t* data, size_t len,
                                    size_t /*index*/, size_t /*total*/) {
     JsonDocument doc;
@@ -486,7 +486,7 @@ void WebServer::handleSaveSettings(AsyncWebServerRequest* req,
     ESP.restart();
 }
 
-void WebServer::handleStream(AsyncWebServerRequest* req) {
+void CamServer::handleStream(AsyncWebServerRequest* req) {
     if (!cam_.isReady()) {
         req->send(503, "text/plain", "Camera not ready");
         return;

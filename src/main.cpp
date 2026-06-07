@@ -13,7 +13,7 @@ static const char* TAG = "Main";
 static Settings  settings;
 static Camera    camera;
 static WiFiConn  network;
-static WebServer* server{nullptr};
+static CamServer* server{nullptr};
 
 void setup() {
     Serial.begin(115200);
@@ -36,7 +36,7 @@ void setup() {
 
     network.begin(settings.wifiCreds());
 
-    server = new WebServer(camera, settings, network);
+    server = new CamServer(camera, settings, network);
     server->begin();
 
     ESP_LOGI(TAG, "Ready — http://%s", network.localIP().c_str());

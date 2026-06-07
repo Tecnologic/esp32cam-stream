@@ -14,9 +14,9 @@
  * Two AsyncWebServer instances are used: port 80 for the UI/API and
  * port 81 for the MJPEG stream to avoid head-of-line blocking.
  */
-class WebServer {
+class CamServer {
 public:
-    WebServer(Camera& cam, Settings& settings, WiFiConn& network);
+    CamServer(Camera& cam, Settings& settings, WiFiConn& network);
 
     /// Registers all routes and starts both servers.
     void begin();
