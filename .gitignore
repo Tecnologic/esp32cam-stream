@@ -1,0 +1,27 @@
+# PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VSCode (keep tasks/launch, ignore local overrides)
+.vscode/ipch/
+.vscode/.browse.*.db*
+.vscode/c_cpp_properties.json
+
+# Build artefacts
+*.bin
+*.elf
+*.map
+*.hex
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.fuse_hidden*
+
+# Logs
+*.log

@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PIO Debug (OpenOCD — JTAG)",
+      "type": "platformio-debug",
+      "request": "launch",
+      "executable": "${workspaceFolder}/.pio/build/esp32cam/firmware.elf",
+      "toolchainBinDir": "${env:HOME}/.platformio/packages/toolchain-xtensa-esp32/bin",
+      "internalConsoleOptions": "openOnSessionStart",
+      "svdPath": "${env:HOME}/.platformio/platforms/espressif32/misc/svd/esp32.svd"
+    },
+    {
+      "name": "Monitor Serial Output",
+      "type": "node-terminal",
+      "request": "launch",
+      "command": "pio device monitor -e esp32cam",
+      "cwd": "${workspaceFolder}",
+      "presentation": { "group": "monitor" }
+    }
+  ]
+}
