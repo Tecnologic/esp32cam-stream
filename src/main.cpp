@@ -12,7 +12,7 @@ static const char* TAG = "Main";
 
 static Settings  settings;
 static Camera    camera;
-static Network   network;
+static WiFiConn  network;
 static WebServer* server{nullptr};
 
 void setup() {

@@ -410,7 +410,7 @@ static const char kIndexHtml[] PROGMEM = R"rawhtml(
 
 // ---------------------------------------------------------------------------
 
-WebServer::WebServer(Camera& cam, Settings& settings, Network& network)
+WebServer::WebServer(Camera& cam, Settings& settings, WiFiConn& network)
     : cam_(cam), settings_(settings), network_(network) {}
 
 void WebServer::begin() {
@@ -454,7 +454,7 @@ void WebServer::handleIndex(AsyncWebServerRequest* req) {
 
 void WebServer::handleStatus(AsyncWebServerRequest* req) {
     JsonDocument doc;
-    doc["mode"]      = (network_.currentMode() == Network::Mode::STA) ? "STA" : "AP";
+    doc["mode"]      = (network_.currentMode() == WiFiConn::Mode::STA) ? "STA" : "AP";
     doc["ip"]        = network_.localIP();
     doc["uptime_s"]  = millis() / 1000;
     doc["free_heap"] = ESP.getFreeHeap();

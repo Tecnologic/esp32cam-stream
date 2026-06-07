@@ -13,7 +13,7 @@
  * configured timeout it falls back to a softAP so the device is always
  * reachable.
  */
-class Network {
+class WiFiConn {
 public:
     enum class Mode { STA, AP };
 

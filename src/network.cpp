@@ -5,7 +5,7 @@
 
 static const char* TAG = "Network";
 
-void Network::begin(const Settings::WiFiCreds& creds) {
+void WiFiConn::begin(const Settings::WiFiCreds& creds) {
     if (!creds.ssid.isEmpty()) {
         startSTA(creds.ssid, creds.password);
     } else {
@@ -14,7 +14,7 @@ void Network::begin(const Settings::WiFiCreds& creds) {
     }
 }
 
-void Network::startSTA(const String& ssid, const String& password) {
+void WiFiConn::startSTA(const String& ssid, const String& password) {
     ESP_LOGI(TAG, "Connecting to SSID '%s'", ssid.c_str());
     WiFi.mode(WIFI_STA);
     WiFi.setHostname(Config::kHostname);
@@ -36,7 +36,7 @@ void Network::startSTA(const String& ssid, const String& password) {
     }
 }
 
-void Network::startAP() {
+void WiFiConn::startAP() {
     WiFi.mode(WIFI_AP);
     WiFi.softAP(Config::kDefaultApSSID, Config::kDefaultApPassword);
     mode_ = Mode::AP;
@@ -44,7 +44,7 @@ void Network::startAP() {
              WiFi.softAPIP().toString().c_str(), Config::kDefaultApSSID);
 }
 
-String Network::localIP() const {
+String WiFiConn::localIP() const {
     return (mode_ == Mode::STA)
         ? WiFi.localIP().toString()
         : WiFi.softAPIP().toString();

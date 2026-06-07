@@ -16,7 +16,7 @@
  */
 class WebServer {
 public:
-    WebServer(Camera& cam, Settings& settings, Network& network);
+    WebServer(Camera& cam, Settings& settings, WiFiConn& network);
 
     /// Registers all routes and starts both servers.
     void begin();
@@ -30,7 +30,7 @@ private:
 
     Camera&   cam_;
     Settings& settings_;
-    Network&  network_;
+    WiFiConn&  network_;
 
     AsyncWebServer ui_{80};
     AsyncWebServer stream_{81};
